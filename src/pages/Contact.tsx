@@ -28,8 +28,8 @@ export default function Contact() {
     <main>
       {/* ── Hero ── */}
       <section className="relative pt-20 pb-16 md:pt-28 md:pb-20 rice-texture overflow-hidden">
-        <div className="absolute inset-0" style={{ backgroundImage: 'url(/images/farmers_green_wallpaper.png)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed' }} />
-        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at 50% 50%, rgba(42, 92, 52, 0.9) 0%, rgba(20, 48, 24, 0.95) 60%, rgba(12, 32, 15, 1) 100%)' }} />
+        <div className="absolute inset-0" style={{ backgroundImage: 'url(/images/photos/facade.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
+        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at 50% 50%, rgba(20, 48, 24, 0.6) 0%, rgba(12, 32, 15, 0.85) 100%)' }} />
         <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
           <p className="text-xs font-bold tracking-[0.4em] uppercase text-forest-light mb-4">{t('Ghé Thăm Chúng Tôi', 'Visit Us')}</p>
           <h1 className="text-5xl md:text-7xl font-black text-cream leading-none mb-4" style={{ fontFamily: 'var(--font-display-wide)' }}>{t('LIÊN HỆ', 'CONTACT')}</h1>
@@ -121,8 +121,9 @@ export default function Contact() {
           {/* Right: map + note */}
           <div className="space-y-6">
             <Reveal delay={0.1}>
-              <div className="rounded-[2rem] aspect-video relative overflow-hidden shadow-premium-dark" style={{ backgroundImage: 'url(/images/a-vegan-restaurant-of.png)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
-                <div className="absolute inset-0 bg-black/35" />
+              <div className="rounded-[2rem] aspect-video relative overflow-hidden shadow-premium-dark">
+                <img src="/images/photos/storefront-door.webp" alt={t('Cửa gỗ số 12 Đông Thái', 'The wooden door at 12 Đông Thái')} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-black/45" />
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
                   <p className="text-cream font-black text-xl md:text-2xl">12 Phố Đông Thái, Phường Hoàn Kiếm</p>
                   <p className="text-cream/80 text-sm md:text-base mt-1">TP.Hà Nội</p>

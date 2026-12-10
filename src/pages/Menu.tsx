@@ -253,6 +253,7 @@ function CategorySection({ category, index, lang }: { category: typeof allCatego
         )}
       </Reveal>
 
+      <DishPhotos items={items.filter(i => i.image)} lang={lang} />
       {layout === 'compact-grid' && <CompactGrid items={items} lang={lang} />}
       {layout === 'hero-grid' && <HeroGrid items={items} lang={lang} />}
       {layout === 'card-rows' && <CardRows items={items} lang={lang} />}
@@ -260,6 +261,23 @@ function CategorySection({ category, index, lang }: { category: typeof allCatego
       {layout === 'sweet-cards' && <SweetCards items={items} lang={lang} />}
       {layout === 'grouped' && <GroupedDrinks items={items} lang={lang} />}
     </section>
+  )
+}
+
+/* ── Dish photos: a swipeable row on phones, a grid from md up ── */
+function DishPhotos({ items, lang }: { items: MenuItem[]; lang: 'vi' | 'en' }) {
+  if (!items.length) return null
+  return (
+    <Reveal className="mb-6 md:mb-10">
+      <div className="flex md:grid md:grid-cols-4 gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-1">
+        {items.map(item => (
+          <figure key={item.id} className="shrink-0 w-40 sm:w-48 md:w-auto snap-start">
+            <img src={item.image} alt={item.name[lang]} loading="lazy" className="w-full aspect-[4/5] object-cover rounded-2xl shadow-ambient" />
+            <figcaption className="mt-2 text-xs font-semibold text-earth/70 leading-snug">{item.name[lang]}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </Reveal>
   )
 }
 

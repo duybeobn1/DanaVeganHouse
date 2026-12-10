@@ -89,8 +89,8 @@ export default function Reserve() {
   return (
     <main>
       <section className="relative pt-20 pb-14 md:pt-28 md:pb-20 overflow-hidden">
-        <div className="absolute inset-0" style={{ backgroundImage: 'url(/images/farmers_green_wallpaper.png)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
-        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at 50% 50%, rgba(42, 92, 52, 0.9) 0%, rgba(20, 48, 24, 0.95) 60%, rgba(12, 32, 15, 1) 100%)' }} />
+        <div className="absolute inset-0" style={{ backgroundImage: 'url(/images/photos/reserve-table.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
+        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at 50% 50%, rgba(20, 48, 24, 0.6) 0%, rgba(12, 32, 15, 0.85) 100%)' }} />
         <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
           <p className="text-xs font-bold tracking-[0.4em] uppercase text-forest-light mb-4">{t('Giữ Chỗ Tại Dāna', 'Book Your Table')}</p>
           <h1 className="text-5xl md:text-7xl font-black text-cream leading-none mb-4" style={{ fontFamily: 'var(--font-display-wide)' }}>{t('ĐẶT BÀN', 'RESERVE')}</h1>

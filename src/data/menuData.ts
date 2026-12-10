@@ -9,6 +9,7 @@ export interface MenuItem {
   isChef?: boolean // "Chef's recommendation" on the printed menu
   isNew?: boolean
   hidden?: boolean // kept for reuse on another occasion, not shown on the site
+  image?: string // dish photo in /images/photos
 }
 
 export interface MenuCategory {
@@ -72,6 +73,7 @@ export const batCon: MenuCategory = {
     },
     {
       id: 'soup-tom-yum-nam-khon',
+      image: '/images/photos/dish-soup-tom-yum-nam-khon.webp',
       name: { vi: 'Soup Tôm Yum Nam Khon', en: 'Tom Yum Nam Khon Soup' },
       ingredients: { vi: 'Nước cốt dừa, sữa hạt điều, gừng, sả, ớt, lá chanh, nước cốt chanh, nấm, vegan dressing', en: 'Coconut milk, cashew milk, galangal, lemongrass, chili, kaffir lime leaves, lime juice, mushrooms, vegan dressing' },
       price: '145.000',
@@ -86,6 +88,7 @@ export const batCon: MenuCategory = {
     },
     {
       id: 'cuon-mua-xuan',
+      image: '/images/photos/dish-cuon-mua-xuan.webp',
       name: { vi: 'Cuốn Mùa Xuân', en: 'Cuốn Mùa Xuân (Spring Rolls)' },
       ingredients: { vi: 'Bánh tráng gạo, các loại rau sống, củ dền, rong biển tươi, sốt mè đen', en: 'Rice paper, raw vegetables, beetroots, fresh seaweed, black sesame sauce' },
       price: '135.000',
@@ -128,6 +131,7 @@ export const batCon: MenuCategory = {
     },
     {
       id: 'nom-bo-ho-doi-moi',
+      image: '/images/photos/dish-nom-bo-ho-doi-moi.webp',
       name: { vi: 'Nộm Bờ Hồ Đổi Mới', en: 'The New "Bờ Hồ" Salad' },
       ingredients: { vi: 'Củ sen, cà rốt, nước nộm, rau mùi', en: 'Lotus root, carrot, Vietnamese sweet & sour dressing, coriander' },
       price: '165.000',
@@ -168,6 +172,7 @@ export const batCon: MenuCategory = {
     },
     {
       id: 'nam-chau-thanh-rang-muoi',
+      image: '/images/photos/dish-nam-chau-thanh-rang-muoi.webp',
       name: { vi: 'Nấm Châu Thành Rang Muối', en: 'Salt-Roasted Châu Thành Mushroom' },
       ingredients: { vi: 'Nấm bào ngư, bột chiên giòn, lá chanh, muối hồng, dầu ăn, gia vị chay', en: 'Abalone mushrooms, fried flour, lime leaves, pink salt, cooking oil, vegetarian spices' },
       price: '145.000',
@@ -215,6 +220,7 @@ export const batCon: MenuCategory = {
     },
     {
       id: 'com-chay-ninh-binh-sot-nam',
+      image: '/images/photos/dish-com-chay-ninh-binh-sot-nam.webp',
       name: { vi: 'Cơm Cháy Ninh Bình Sốt Nấm', en: 'Ninh Bình Crispy Rice with Mushroom Sauce' },
       ingredients: { vi: 'Cơm cháy Ninh Bình, các loại nấm, gia vị chay, bột năng', en: 'Ninh Bình crispy rice, mushrooms, vegan spices, tapioca starch' },
       price: '145.000',
@@ -248,6 +254,7 @@ export const batCon: MenuCategory = {
     },
     {
       id: 'tempura-nha-que',
+      image: '/images/photos/dish-tempura-nha-que.webp',
       name: { vi: 'Tempura "Nhà Quê"', en: '"Nhà Quê" Tempura' },
       ingredients: { vi: 'Rau muống, củ sen, cà tím, đậu nhót', en: 'Morning glory, veggie lotus root, sweet potato, seasonal vegetables, flour, vegan spices' },
       price: '165.000',
@@ -301,6 +308,7 @@ export const batOTo: MenuCategory = {
     },
     {
       id: 'gnocchi-ca-ri',
+      image: '/images/photos/dish-gnocchi-ca-ri.webp',
       name: { vi: 'Gnocchi Cà Ri', en: 'Curry Gnocchi' },
       ingredients: { vi: 'Ngô bao tử, bánh khoai tây, cà rốt, sốt cà ri, ớt', en: 'Baby corn, potato, carrots, curry sauce, chili' },
       price: '215.000',
@@ -349,6 +357,7 @@ export const batOTo: MenuCategory = {
     },
     {
       id: 'burger-com-nam',
+      image: '/images/photos/dish-burger-com-nam.webp',
       isSpecial: true,
       name: { vi: 'Burger Cơm Nắm', en: '"Cơm Nắm" Burger' },
       ingredients: { vi: 'Cơm nếp, nấm đùi gà, cà chua, xà lách, gia vị chay', en: 'Sticky rice, mushrooms, tomatoes, lettuce, vegetarian spices' },
@@ -370,6 +379,7 @@ export const batOTo: MenuCategory = {
     },
     {
       id: 'cu-den-nuong-sot-hat-dieu-binh-phuoc',
+      image: '/images/photos/dish-cu-den-nuong-sot-hat-dieu-binh-phuoc.webp',
       isChef: true,
       name: { vi: 'Củ Dền Nướng Sốt Hạt Điều Bình Phước', en: 'Grilled Beetroot with Bình Phước Cashew Sauce' },
       ingredients: { vi: 'Củ dền, cơm sèng cù, sốt hạt điều, gia vị nướng', en: 'Beetroot, cooked rice, cashew sauce, grilling seasoning' },
@@ -378,6 +388,7 @@ export const batOTo: MenuCategory = {
     },
     {
       id: 'dana-pizza',
+      image: '/images/photos/dish-dana-pizza.webp',
       name: { vi: 'Dāna Pizza', en: 'Dāna Pizza' },
       ingredients: { vi: 'Củ dền, ngô hạt, sốt đậu đỏ, pho mai chay, cỏ thơm, đế bánh đa, gia vị chay', en: 'Beetroot, corn kernels, red bean sauce, vegetarian cheese, fragrant grass, rice cracker paper, vegan seasoning' },
       price: '215.000',
@@ -487,6 +498,7 @@ export const mam: MenuCategory = {
     },
     {
       id: 'nam-om-tieu-xanh-phu-quoc',
+      image: '/images/photos/dish-nam-om-tieu-xanh-phu-quoc.webp',
       name: { vi: 'Nấm Om Tiêu Xanh Phú Quốc', en: 'Braised Mushroom with Phú Quốc Green Pepper' },
       ingredients: { vi: 'Nấm đùi gà, tiêu xanh Phú Quốc, gia vị chay', en: 'Mushrooms, Phú Quốc green pepper, vegan seasoning' },
       price: '185.000',
@@ -495,6 +507,7 @@ export const mam: MenuCategory = {
     },
     {
       id: 'rau-ha-noi-xao-theo-mua',
+      image: '/images/photos/dish-rau-ha-noi-xao-theo-mua.webp',
       name: { vi: 'Rau Hà Nội Xào Theo Mùa', en: 'Stir-Fried Seasonal Hanoi Vegetables' },
       ingredients: { vi: 'Rau theo mùa, nấm hương, gia vị chay', en: 'Seasonal vegetables, mushrooms, vegan seasoning' },
       price: '165.000',
@@ -558,6 +571,7 @@ export const mam: MenuCategory = {
     },
     {
       id: 'com-nieu-dana',
+      image: '/images/photos/dish-com-nieu-dana.webp',
       name: { vi: 'Cơm Niêu Dāna', en: 'Dāna Rice Claypot' },
       ingredients: { vi: 'Gạo tám thơm, nấm, hạt sen', en: 'Rice, mushroom, lotus seeds, soy sauce, white sesame seeds' },
       price: '185.000',
@@ -644,6 +658,7 @@ export const thiaNgot: MenuCategory = {
   items: [
     {
       id: 'banh-flan-bi-do-dana',
+      image: '/images/photos/dish-banh-flan-bi-do-dana.webp',
       name: { vi: 'Bánh Flan Bí Đỏ Dāna', en: 'Dāna Pumpkin Flan' },
       ingredients: { vi: 'Bí đỏ, sữa hạt điều, phô mai hạt điều', en: 'Pumpkin, cashew cheese, sugar' },
       price: '65.000',
@@ -768,6 +783,7 @@ export const giaiKhat: MenuCategory = {
     },
     {
       id: 'hang-duong',
+      image: '/images/photos/dish-hang-duong.webp',
       name: { vi: 'Hàng Đường', en: 'Hàng Đường Sour Plum Soda' },
       ingredients: { vi: 'Cóc ép, mơ muối, vani, lá basil', en: 'Green mango juice, salted plum, vanilla, basil leaves' },
       price: '65.000',

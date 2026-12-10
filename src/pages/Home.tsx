@@ -32,10 +32,11 @@ export default function Home() {
           1. HERO
       ══════════════════════════════════════════════ */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0" style={{ backgroundImage: 'url(/images/rice_flower.png)', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed' }} />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(74, 30, 10, 0.3) 0%, rgba(196, 98, 58, 0.25) 50%, rgba(74, 30, 10, 0.35) 100%)', mixBlendMode: 'multiply' }} />
-        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at 60% 40%, rgba(74, 30, 10, 0.1) 0%, rgba(74, 30, 10, 0.3) 60%, rgba(74, 30, 10, 0.5) 100%)' }} />
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,248,236,0.3) 40px, rgba(255,248,236,0.3) 41px), repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,248,236,0.3) 40px, rgba(255,248,236,0.3) 41px)' }} />
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/images/photos/hero-counter.webp" />
+          <img src="/images/photos/hero-lamps.webp" alt={t('Đèn giấy trong phòng ăn Dāna', 'Paper lamps in the Dāna dining room')} fetchPriority="high" className="absolute inset-0 w-full h-full object-cover" />
+        </picture>
+        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at 50% 45%, rgba(40, 18, 6, 0.35) 0%, rgba(40, 18, 6, 0.55) 60%, rgba(40, 18, 6, 0.75) 100%)' }} />
 
         <div className="relative z-10 text-center px-6 max-w-4xl mx-auto pt-28 md:pt-36">
           <h1 className="leading-none tracking-tighter select-none" style={{ fontFamily: 'var(--font-display-wide)' }}>
@@ -92,7 +93,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <Reveal className="order-2 md:order-1">
             <div className="relative rounded-[2rem] overflow-hidden max-w-md mx-auto shadow-premium" style={{ aspectRatio: '1/1' }}>
-              <img src="/images/old_house_rooftop.png" alt="Ngôi nhà cổ Kho Gạo" className="absolute inset-0 w-full h-full object-cover" />
+              <img src="/images/photos/rice-sacks.webp" alt={t('Tường bao gạo tại Dāna', 'Rice sack wall at Dāna')} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
               <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(74, 30, 10, 0.3) 0%, rgba(74, 30, 10, 0.7) 100%)' }} />
               <div className="relative z-10 text-center p-8 flex flex-col items-center justify-center h-full">
                 <p className="text-[6rem] md:text-[8rem] font-black text-cream/20 leading-none select-none" style={{ fontFamily: 'var(--font-display-wide)' }}>1936</p>
@@ -131,7 +132,9 @@ export default function Home() {
             {featuredDishes.map((dish, i) => (
               <Reveal key={dish.id} delay={i * 0.08}>
                 <div className="double-bezel shadow-premium h-full">
-                  <div className="double-bezel-inner p-6 flex flex-col justify-between min-h-[260px] group cursor-pointer" style={{ backgroundColor: dish.color }}>
+                  <div className="double-bezel-inner flex flex-col min-h-[260px] group cursor-pointer" style={{ backgroundColor: dish.color }}>
+                    {dish.image && <img src={dish.image} alt={dish.name[lang]} loading="lazy" className="w-full aspect-[4/3] object-cover" />}
+                    <div className="p-6 flex flex-col justify-between flex-1">
                     <div>
                       {dish.region && (
                         <p className="flex items-center gap-1.5 text-[0.65rem] font-bold tracking-[0.25em] uppercase mb-3" style={{ color: `${dish.textColor}70` }}>
@@ -144,6 +147,7 @@ export default function Home() {
                     <div className="mt-6 flex items-center justify-between">
                       <p className="text-base font-black" style={{ color: dish.textColor }}>{dish.price}đ</p>
                       <Star size={12} weight="fill" style={{ color: `${dish.textColor}50` }} />
+                    </div>
                     </div>
                   </div>
                 </div>
@@ -168,6 +172,10 @@ export default function Home() {
           <Reveal className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-black text-cream mb-4" style={{ fontFamily: 'var(--font-display-wide)' }}>{t('Bản Đồ Ẩm Thực Chay', 'Vegan Culinary Map')}</h2>
             <p className="text-cream/50 text-sm max-w-lg mx-auto leading-relaxed">{t('Mỗi món ăn là một chuyến du ngoạn đến vùng đất mới và khám phá những vùng nguyên liệu Việt.', 'Every dish is a journey to a new land, exploring the finest ingredient regions of Vietnam.')}</p>
+          </Reveal>
+
+          <Reveal className="mb-14">
+            <img src="/images/photos/ingredient-jars.webp" alt={t('Kệ hũ nguyên liệu tại Dāna', 'Ingredient jars at Dāna')} loading="lazy" className="w-full aspect-[16/9] md:aspect-[21/9] object-cover object-bottom rounded-[2rem] shadow-premium-dark" />
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -213,6 +221,10 @@ export default function Home() {
           </Reveal>
 
           <Reveal delay={0.15}>
+            <div className="grid grid-cols-2 gap-4 mb-4">
+              <img src="/images/photos/dish-hang-duong.webp" alt={t('Mocktail Hàng Đường', 'Hàng Đường mocktail')} loading="lazy" className="w-full aspect-[4/5] object-cover rounded-2xl shadow-premium-dark" />
+              <img src="/images/photos/drink-beer.webp" alt={t('Bia thủ công', 'Craft beer')} loading="lazy" className="w-full aspect-[4/5] object-cover rounded-2xl shadow-premium-dark" />
+            </div>
             <div className="grid grid-cols-1 gap-4">
               {[
                 { name: { vi: 'Sữa Gạo Lắc Hàng Chuối', en: 'Hàng Chuối Shaken Rice Milk' }, price: '65.000', tag: t('Đặc Trưng', 'Signature') },
@@ -331,8 +343,9 @@ export default function Home() {
           </Reveal>
 
           <Reveal delay={0.15}>
-            <div className="rounded-[2rem] overflow-hidden aspect-square relative shadow-premium-dark" style={{ backgroundImage: 'url(/images/a-vegan-restaurant-of.png)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
-              <div className="absolute inset-0 bg-black/30" />
+            <div className="rounded-[2rem] overflow-hidden aspect-square relative shadow-premium-dark">
+              <img src="/images/photos/storefront-steps.webp" alt={t('Mặt tiền Dāna, 12 Đông Thái', 'Dāna storefront, 12 Đông Thái')} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-black/40" />
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
                 <Lamp size={48} weight="light" className="text-gold/80 mb-4" />
                 <p className="text-cream font-black text-xl">12 Phố Đông Thái</p>

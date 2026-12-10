@@ -89,7 +89,7 @@ export default function About() {
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage: 'url(/images/old_house_rooftop.png)',
+            backgroundImage: 'url(/images/photos/about-hero.webp)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat',
@@ -198,9 +198,9 @@ export default function About() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {[
-              { src: '/images/old_house_rooftop.png', label: t('Mái Nhà Cổ', 'Old House Roof') },
-              { src: '/images/old_house_decoration.png', label: t('Trang Trí Nhà Cổ', 'Old House Decor') },
-              { src: '/images/traditional_vietnamese_items.png', label: t('Đồ Vật Truyền Thống', 'Traditional Items') },
+              { src: '/images/photos/paper-roof.webp', label: t('Mái Nhà Giấy Dó', 'The Dó Paper Roof') },
+              { src: '/images/photos/dining-window.webp', label: t('Phòng Ăn Bên Cửa Sổ', 'Dining Room by the Window') },
+              { src: '/images/photos/woven-trays.webp', label: t('Nong Nia Đan Tay', 'Hand-Woven Trays') },
             ].map(({ src, label }, i) => (
               <Reveal key={src} delay={i * 0.08}>
                 <div className="aspect-video rounded-[2rem] overflow-hidden relative group shadow-premium-dark">
