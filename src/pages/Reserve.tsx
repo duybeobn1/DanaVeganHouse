@@ -112,8 +112,8 @@ export default function Reserve() {
               <p className="text-earth/70 mb-6">{t(`${guests} khách · ${form.name}`, `${guests} guests · ${form.name}`)}</p>
               <p className="text-earth/60 text-sm">{t('Mã đặt bàn', 'Booking code')}: <span className="font-bold text-earth">{done.id}</span></p>
               <p className="text-earth/60 text-sm mt-4">
-                {t('Dāna giữ bàn cho bạn. Hãy lưu mã này để tự huỷ ở mục "Huỷ bàn đã đặt" bên dưới. Cần thay đổi, vui lòng gọi',
-                  'Your table is held. Keep this code to cancel online under "Cancel a booking" below. To change it, please call')}{' '}
+                {t('Dāna giữ bàn cho bạn trong 15 phút tính từ giờ đặt. Hãy lưu mã này để tự huỷ ở mục "Huỷ bàn đã đặt" bên dưới. Đến trễ hoặc cần thay đổi, vui lòng gọi',
+                  'Your table is held for 15 minutes after the booking time. Keep this code to cancel online under "Cancel a booking" below. Running late or need a change? Please call')}{' '}
                 <a href={`tel:${PHONE}`} className="font-bold text-earth underline">{PHONE_DISPLAY}</a>
               </p>
             </div>
@@ -198,6 +198,11 @@ export default function Reserve() {
               {/* Honeypot: hidden from people, filled in by spam bots. */}
               <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
                 className="absolute -left-[9999px] h-0 w-0 opacity-0" value={form.website} onChange={set('website')} />
+
+              <p className="text-sm text-earth/70">
+                {t(`Dāna giữ bàn trong 15 phút tính từ giờ đặt. Nếu bạn đến trễ hơn, vui lòng gọi ${PHONE_DISPLAY} để báo trước.`,
+                  `We hold your table for 15 minutes after the booking time. If you will be later, please call ${PHONE_DISPLAY}.`)}
+              </p>
 
               {error && <p role="alert" className="text-sm font-semibold text-brand-dark">{error}</p>}
 
