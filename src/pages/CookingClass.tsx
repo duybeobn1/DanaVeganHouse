@@ -11,6 +11,7 @@ const KINDS = [
   { id: 'u', price: 200, vi: ['Học ủ', 'Học cách ủ cùng bếp Ủ, rồi nấu 4 món.'], en: ['Learn to ferment', 'Learn to ferment with the Ủ kitchen, then cook 4 dishes.'] },
 ] as const
 const MAX_SIZE = 10
+const COM_NUOC = 'https://www.comnuoc.com'
 const MAX_DAYS_AHEAD = 60
 
 const field = 'w-full bg-cream border border-rice-dark rounded-2xl px-4 py-3 text-earth placeholder:text-earth/30 focus:outline-none focus:border-brand transition-colors'
@@ -65,7 +66,14 @@ export default function CookingClass() {
         <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at 50% 50%, rgba(20, 48, 24, 0.6) 0%, rgba(12, 32, 15, 0.85) 100%)' }} />
         <div className="max-w-3xl mx-auto px-6 text-center relative z-10">
           <p className="text-xs font-bold tracking-[0.4em] uppercase text-forest-light mb-4">{t('Lớp Nấu Ăn', 'Cooking Class')}</p>
-          <h1 className="text-4xl md:text-6xl font-black text-cream leading-none mb-4" style={{ fontFamily: 'var(--font-display-wide)' }}>Ủ × DĀNA</h1>
+          {/* The two logos side by side, as on the Ủ x Dāna menu. */}
+          <h1 className="flex items-center justify-center gap-5 md:gap-8 mb-6">
+            <a href={COM_NUOC} target="_blank" rel="noopener" className="transition-opacity hover:opacity-80">
+              <img src="/images/logo/u-by-com-nuoc-cream.webp" alt="Ủ by Cơm Nước" className="h-28 md:h-36 w-auto" />
+            </a>
+            <span aria-hidden="true" className="text-cream/70 text-2xl md:text-3xl font-light">×</span>
+            <img src="/images/logo/dana-cream.webp" alt="Dāna Vegan House" className="h-12 md:h-16 w-auto" />
+          </h1>
           <p className="text-cream/70 text-sm md:text-base max-w-xl mx-auto">
             {t('Một buổi nấu cùng bếp Dāna Vegan House và Ủ by Cơm Nước. Mỗi lớp nấu 4 món, rồi cùng ngồi ăn những món mình vừa nấu.',
               'A session in the kitchen with Dāna Vegan House and Ủ by Cơm Nước. Every class cooks 4 dishes, then sits down together to eat them.')}
@@ -75,6 +83,10 @@ export default function CookingClass() {
               <span key={b} className="border border-cream/30 rounded-full px-3 py-1">{b}</span>
             ))}
           </div>
+          <a href={COM_NUOC} target="_blank" rel="noopener"
+            className="inline-block mt-6 text-sm font-bold text-cream underline underline-offset-4 decoration-cream/40 hover:decoration-cream transition-colors">
+            {t('Tìm hiểu thêm về Ủ by Cơm Nước tại comnuoc.com →', 'More about Ủ by Cơm Nước at comnuoc.com →')}
+          </a>
         </div>
       </section>
 

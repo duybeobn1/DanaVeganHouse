@@ -73,7 +73,7 @@ export default function Navbar() {
         >
           {/* ── Logo ── */}
           <Link to="/" className="flex items-center shrink-0" onClick={() => setMenuOpen(false)}>
-            <img src="/DANA%20identity-03.png" alt="Dāna" className="h-14 md:h-36 w-auto" />
+            <img src="/images/logo/dana.png" alt="Dāna" className="h-14 md:h-36 w-auto" />
           </Link>
 
           {/* ── Desktop Nav ── */}
