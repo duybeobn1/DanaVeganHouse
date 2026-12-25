@@ -8,6 +8,7 @@ const navLinks = [
   { to: '/',        labelKey: ['Trang Chủ', 'Home'] },
   { to: '/menu',    labelKey: ['Thực Đơn', 'Menu'] },
   { to: '/about',   labelKey: ['Câu Chuyện', 'Our Story'] },
+  { to: '/cooking-class', labelKey: ['Lớp Nấu Ăn', 'Cooking Class'] },
   { to: '/contact', labelKey: ['Liên Hệ', 'Contact'] },
 ]
 

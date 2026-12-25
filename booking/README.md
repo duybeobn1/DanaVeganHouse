@@ -42,6 +42,8 @@ Khách → danaveganhouse.com/reserve → /api/booking (Vercel) → Upstash Redi
 | Việc | Cách làm |
 |---|---|
 | Bàn đặt online | Hiện thành tin nhắn "Chờ xác nhận" có nút **✅ Xác nhận** và **Đã về · Không đến · Huỷ**. Gọi hoặc nhắn lại khách, rồi bấm **Xác nhận**: tin đổi thành "Đã xác nhận (tên người bấm)". Bàn vẫn được giữ chỗ ngay từ lúc khách đặt, kể cả khi chưa xác nhận. `/homnay` đánh dấu ⏳ các bàn chưa xác nhận. |
+| Khách xin đổi giờ | Bấm **−30′** hoặc **+30′** dưới tin của bàn, bấm nhiều lần nếu cần. Đổi sang giờ hoặc ngày bất kỳ: `/doi D1A2B3C 19:30` hoặc `/doi D1A2B3C 19:30 26/11`. Bot kiểm tra chỗ trống như `/dat`: vượt 40 khách thì chỉ quản lý ca hoặc chủ quán đổi được. |
+| Email cho khách | Nếu đã cài email (mục dưới) và khách để lại email: bấm **✅ Xác nhận** là khách nhận email xác nhận. Sau khi đổi giờ, tin ghi "khách chưa nhận email giờ mới": đổi xong hết thì bấm **✉️ Báo khách giờ mới** để gửi một email. Email không gửi được thì tin báo ⚠️ và có nút **✉️ Gửi lại email**; nhắn khách qua Zalo hoặc WhatsApp nếu vẫn không được. |
 | Khách vãng lai | `/khach 5` (có thể thêm ghi chú: `/khach 5 bàn ngoài`). Bot báo số khách đang ngồi. Khi nhóm đó về, bấm **Đã về** dưới tin nhắn. |
 | Khách gọi điện / nhắn Facebook | `/dat 26/11 19:00 6 Chị Mai 0912345678`. Ngày có thể ghi `nay` hoặc `mai`, giờ có thể ghi `19h` hoặc `19h30`, số điện thoại không bắt buộc. Nếu vượt 40 khách, chỉ quản lý ca hoặc chủ quán thêm được, và bot kèm cảnh báo. |
 | Xem tình hình | `/homnay`, `/homnay mai`, `/homnay 26/11`: số khách đang ngồi, chỗ trống từng khung giờ, danh sách bàn. |
@@ -50,6 +52,24 @@ Khách → danaveganhouse.com/reserve → /api/booking (Vercel) → Upstash Redi
 | Bấm nhầm | Sau khi bấm **Đã về**, **Không đến** hoặc **Huỷ** (hoặc gõ `/huy`), tin của bàn đó còn nút **↩️ Hoàn tác**. Quản lý ca hoặc chủ quán bấm nút này để đưa bàn về trạng thái trước và giữ chỗ lại. Nếu chỗ đã được nhường cho bàn khác, bot vẫn mở lại nhưng hiện cảnh báo vượt sức chứa. |
 
 Bot chỉ nghe lệnh trong nhóm đã gắn. Người lạ nhắn cho bot sẽ không nhận được gì.
+
+## Email xác nhận cho khách (không bắt buộc, làm một lần)
+
+Không cài thì mọi thứ vẫn chạy như cũ, chỉ không gửi email. Email gửi từ `datban@danaveganhouse.com` qua Resend.
+
+1. Vercel → mở project → **Marketplace** (hoặc **Integrations**) → cài **Resend** và nối với project này. Việc này tự thêm `RESEND_API_KEY`. Không dán key này vào code hay gửi cho ai.
+2. Trong Resend: **Domains → Add domain** → `danaveganhouse.com`. Resend đưa ra 3 bản ghi DNS (một MX và một TXT tên `send`, một TXT tên `resend._domainkey`).
+3. DNS của `danaveganhouse.com` đang ở **Tenten** (tenten.vn). Vào phần quản lý DNS của tên miền ở Tenten, thêm đúng 3 bản ghi đó, tên ghi như Resend hiện nhưng bỏ phần `.danaveganhouse.com` ở cuối. Không sửa hay xoá bản ghi MX đang có của `danaveganhouse.com` (hộp thư hiện tại): bản ghi MX của Resend nằm ở `send`, không đụng tới nó.
+4. Chờ Resend báo **Verified** (vài phút, có khi vài giờ).
+5. Tuỳ chọn: thêm biến `EMAIL_REPLY_TO` = địa chỉ email của quán, để khách trả lời thư thì thư về đó. Không đặt thì khách trả lời vào `datban@danaveganhouse.com`, nơi không có ai đọc.
+6. **Redeploy** bản Production.
+7. Thử: đặt một bàn bằng email của bạn, bấm **✅ Xác nhận**, kiểm tra hộp thư (cả mục Spam). Bấm **+30′** rồi **✉️ Báo khách giờ mới**: bạn nhận email thứ hai với giờ mới.
+
+Email viết bằng tiếng Việt, hoặc tiếng Anh nếu khách đặt bàn khi trang đang ở tiếng Anh. Email ghi ngày giờ, số khách, mã đặt bàn, giữ bàn 15 phút, địa chỉ, và cách huỷ hoặc đổi giờ.
+
+## Lớp nấu ăn Ủ by Cơm Nước x Dāna
+
+Trang `/cooking-class` nhận đăng ký ba lớp: Theo chủ đề 100 USD, Lên men 150 USD, Học ủ 200 USD mỗi khách (4 món, có quà mang về). Mỗi đăng ký gửi một tin vào nhóm Telegram của quán, gồm lớp, ngày khách muốn học, số người, tạm tính, tên, số điện thoại. Không lưu ở đâu khác, và không có nút: gọi hoặc nhắn khách để chốt ngày giờ. Nếu bot chưa gắn với nhóm nào, khách được báo "chưa gửi được" và được mời gọi điện. Đổi giá thì sửa cả `CLASSES` trong `api/booking.ts` và `KINDS` trong `src/pages/CookingClass.tsx`.
 
 ## Phân quyền
 

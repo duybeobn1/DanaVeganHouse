@@ -83,6 +83,7 @@ export default function Footer() {
                   { to: '/', label: t('Trang Chủ', 'Home') },
                   { to: '/menu', label: t('Thực Đơn', 'Menu') },
                   { to: '/about', label: t('Câu Chuyện', 'Our Story') },
+                  { to: '/cooking-class', label: t('Lớp Nấu Ăn Ủ × Dāna', 'Ủ × Dāna Cooking Class') },
                   { to: '/contact', label: t('Liên Hệ', 'Contact') },
                 ].map(({ to, label }) => (
                   <Link key={to} to={to} className="text-cream/60 hover:text-cream transition-colors">{label}</Link>

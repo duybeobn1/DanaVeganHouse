@@ -11,7 +11,7 @@ const field = 'w-full bg-cream border border-rice-dark rounded-2xl px-4 py-3 tex
 const label = 'block text-xs font-bold tracking-[0.2em] uppercase text-brand mb-2'
 
 export default function Reserve() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const [date, setDate] = useState(todayInHanoi())
   const [guests, setGuests] = useState('2') // typed text, so the field can be empty while editing
   const [time, setTime] = useState('')
@@ -70,7 +70,7 @@ export default function Reserve() {
     setSending(true)
     setError('')
     try {
-      const res = await post({ action: 'book', date, time, guests: party, ...form })
+      const res = await post({ action: 'book', date, time, guests: party, ...form, lang })
       if (res.ok) setDone({ id: res.id })
       else {
         setError(messages[res.error] ?? failMessage)

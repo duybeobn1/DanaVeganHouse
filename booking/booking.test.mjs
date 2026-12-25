@@ -50,7 +50,7 @@ test('a web booking is saved and posted to the staff group with buttons', async 
   const msg = calls('sendMessage').at(-1).body
   assert.equal(msg.chat_id, String(STAFF))
   assert.match(msg.text, /25\/11\/2026 · 19:00 · 4 khách\nLan · 0912 345 678\nMã: D[0-9A-F]{6} · Chờ xác nhận\nChỗ còn lại khung 19:00: 36\/40/)
-  assert.deepEqual(msg.reply_markup.inline_keyboard.map(row => row.map(b => b.text)), [['✅ Xác nhận'], ['Đã về', 'Không đến', 'Huỷ']])
+  assert.deepEqual(msg.reply_markup.inline_keyboard.map(row => row.map(b => b.text)), [['✅ Xác nhận'], ['−30′', '+30′'], ['Đã về', 'Không đến', 'Huỷ']])
 })
 
 test('before a staff group is registered, bookings still work and nothing is sent', async t => {
@@ -313,7 +313,7 @@ test('any staff member can confirm a web booking; the seats stay held and closed
   await press(`s:${id}:confirmed`, { from: STAFF_USER })
   const edit = calls('editMessageText').at(-1).body
   assert.match(edit.text, /Mã: D[0-9A-F]{6} · Đã xác nhận \(Hoa\)$/)
-  assert.deepEqual(edit.reply_markup.inline_keyboard.map(row => row.map(b => b.text)), [['Đã về', 'Không đến', 'Huỷ']])
+  assert.deepEqual(edit.reply_markup.inline_keyboard.map(row => row.map(b => b.text)), [['−30′', '+30′'], ['Đã về', 'Không đến', 'Huỷ']])
   assert.equal(await seats('19:00'), 36)
 
   await press(`s:${id}:cancelled`)
@@ -329,7 +329,7 @@ test('phone bookings from /dat start confirmed and /homnay flags web bookings st
   setup(t)
   await say('/dat nay 18:00 2 Minh')
   assert.match(lastText(), /Mã: D[0-9A-F]{6} · Đã xác nhận\n/)
-  assert.deepEqual(calls('sendMessage').at(-1).body.reply_markup.inline_keyboard.map(row => row.map(b => b.text)), [['Đã về', 'Không đến', 'Huỷ']])
+  assert.deepEqual(calls('sendMessage').at(-1).body.reply_markup.inline_keyboard.map(row => row.map(b => b.text)), [['−30′', '+30′'], ['Đã về', 'Không đến', 'Huỷ']])
   await post(guest)
   await say('/homnay')
   assert.match(lastText(), /18:00 · 2 khách · Minh · D[0-9A-F]{6}\n19:00 · 4 khách · Lan · 0912 345 678 · D[0-9A-F]{6} · ⏳ chờ xác nhận/)
@@ -353,7 +353,7 @@ test('Hoàn tác reopens a booking closed by mistake; only managers and owners m
   assert.equal(calls('answerCallbackQuery').at(-1).body.text, `${id}: Đã xác nhận`)
   assert.equal(await seats('19:00'), 36) // seats held again
   assert.match(calls('editMessageText').at(-1).body.text, /Mã: D[0-9A-F]{6} · Đã xác nhận \(Duy hoàn tác\)$/)
-  assert.deepEqual(keyboard(), [['Đã về', 'Không đến', 'Huỷ']])
+  assert.deepEqual(keyboard(), [['−30′', '+30′'], ['Đã về', 'Không đến', 'Huỷ']])
   await press(`s:${id}:undo`) // nothing left to undo
   assert.equal(calls('answerCallbackQuery').at(-1).body.text, 'Không đổi được')
 })
@@ -422,4 +422,144 @@ test('an owner moves the bot to a new group with /batdau; roles carry over and o
   assert.equal(calls('sendMessage').at(-1).body.chat_id, String(NEW))
   await press(`s:${next.id}:confirmed`, { chat: NEW, from: STAFF_USER })
   assert.equal(calls('editMessageText').at(-1).body.chat_id, String(NEW))
+})
+
+/** Turns on guest emails for one test, as if Resend were set up on Vercel. */
+function withEmail(t) {
+  process.env.RESEND_API_KEY = 're_test'
+  t.after(() => { delete process.env.RESEND_API_KEY })
+}
+const lastEdit = () => calls('editMessageText').at(-1).body
+const editKeyboard = () => lastEdit().reply_markup.inline_keyboard.map(row => row.map(b => b.text))
+
+test('confirming a web booking emails the guest once, in the language they booked in', async t => {
+  setup(t)
+  withEmail(t)
+  const { id } = await post({ ...guest, email: 'lan@example.com', lang: 'en' })
+  await press(`s:${id}:confirmed`, { from: STAFF_USER })
+  assert.equal(fakes.emails.length, 1)
+  const mail = fakes.emails[0].body
+  assert.equal(mail.to, 'lan@example.com')
+  assert.match(mail.subject, /^Your table at Dāna is confirmed · 19:00 · 25\/11\/2026$/)
+  assert.match(mail.text, /Wednesday 25\/11\/2026 · 19:00 · 4 guests/)
+  assert.match(mail.text, new RegExp(`Booking code: ${id}`))
+  assert.match(mail.text, /15 minutes/)
+  assert.equal(mail.reply_to, undefined) // no EMAIL_REPLY_TO set: Resend's default
+  assert.match(lastEdit().text, /✉️ Đã gửi email cho khách\.$/)
+  await press(`s:${id}:confirmed`, { from: STAFF_USER }) // a stale ✅ on an old message
+  assert.equal(fakes.emails.length, 1)
+})
+
+test('without Resend set up, or without a guest email, confirming sends nothing and says nothing about email', async t => {
+  setup(t)
+  const { id } = await post({ ...guest, email: 'lan@example.com' })
+  await press(`s:${id}:confirmed`)
+  withEmail(t)
+  const other = await post({ ...guest, phone: '0987 654 321' })
+  await press(`s:${other.id}:confirmed`)
+  assert.equal(fakes.emails.length, 0)
+  assert.doesNotMatch(lastEdit().text, /email/i)
+})
+
+test('+30′ moves the seats; after the last change one email tells the guest the new time', async t => {
+  setup(t)
+  withEmail(t)
+  const { id } = await post({ ...guest, email: 'lan@example.com' })
+  await press(`s:${id}:confirmed`)
+  await press(`s:${id}:later`, { from: STAFF_USER })
+  await press(`s:${id}:later`, { from: STAFF_USER })
+  assert.equal(calls('answerCallbackQuery').at(-1).body.text, `Đã đổi ${id} sang 20:00 25/11/2026`)
+  assert.equal(await seats('17:30'), 40) // a 2-hour stay from 17:30 no longer meets the table at 19:00
+  assert.equal(await seats('20:00'), 36)
+  assert.match(lastEdit().text, /25\/11\/2026 · 20:00 · 4 khách/)
+  assert.match(lastEdit().text, /⚠️ Đã đổi giờ, khách chưa nhận email giờ mới\.$/)
+  assert.deepEqual(editKeyboard()[0], ['−30′', '+30′', '✉️ Báo khách giờ mới'])
+  assert.equal(fakes.emails.length, 1) // only the confirmation so far
+
+  await press(`s:${id}:mail`, { from: STAFF_USER })
+  assert.equal(fakes.emails.length, 2)
+  assert.match(fakes.emails[1].body.subject, /^Bàn của bạn tại Dāna đã đổi sang 20:00 · 25\/11\/2026$/)
+  assert.match(fakes.emails[1].body.text, /đã được đổi sang:\nThứ Tư 25\/11\/2026 · 20:00 · 4 khách/)
+  assert.notEqual(fakes.emails[0].headers['idempotency-key'], fakes.emails[1].headers['idempotency-key'])
+  assert.match(lastEdit().text, /✉️ Đã gửi email cho khách\.$/)
+  assert.deepEqual(editKeyboard()[0], ['−30′', '+30′'])
+
+  await press(`s:${id}:earlier`)
+  assert.equal(await seats('19:30'), 36)
+})
+
+test('moving a booking into a full slot needs a manager, who gets a warning', async t => {
+  setup(t)
+  const { id } = await post(guest)
+  await say('/dat 25/11 19:30 38 Tiệc công ty') // owner: 19:30 is now over capacity with Lan's 4 still at 19:00
+  await press(`s:${id}:later`, { from: STAFF_USER })
+  assert.match(calls('answerCallbackQuery').at(-1).body.text, /^Không đổi được: vượt sức chứa/)
+  assert.equal(calls('answerCallbackQuery').at(-1).body.show_alert, true)
+  assert.equal(await seats('19:00'), 0)
+  fakes.data.get('tg:roles').set(String(MANAGER.id), JSON.stringify({ role: 'manager', name: 'Minh' }))
+  await press(`s:${id}:later`, { from: MANAGER })
+  assert.match(calls('answerCallbackQuery').at(-1).body.text, /^Đã đổi .* · ⚠️ Vượt sức chứa 2 khách$/)
+})
+
+test('/doi moves a booking to another time and day; its code and online cancel still work', async t => {
+  setup(t)
+  withEmail(t)
+  const { id } = await post({ ...guest, email: 'lan@example.com' })
+  await press(`s:${id}:confirmed`)
+  await say(`/doi ${id.toLowerCase()} 18h30 26/11`)
+  assert.match(lastText(), new RegExp(`^Đã đổi ${id} sang 18:30 26/11/2026\nBấm "✉️ Báo khách giờ mới"`))
+  assert.equal(await seats('19:00'), 40)
+  assert.equal(await seats('18:30', '2026-11-26'), 36)
+  await say('/homnay 26/11')
+  assert.match(lastText(), new RegExp(`18:30 · 4 khách · Lan · 0912 345 678 · ${id}`))
+  await say('/doi D000000 19:00')
+  assert.match(lastText(), /^Cú pháp: \/doi/)
+  assert.equal((await post({ action: 'cancel', id, phone: '0912345678' })).ok, true)
+  assert.equal(await seats('18:30', '2026-11-26'), 40)
+})
+
+test('a failed email is flagged in the group with a retry button', async t => {
+  setup(t)
+  withEmail(t)
+  fakes.resend.fail = true
+  const { id } = await post({ ...guest, email: 'lan@example.com' })
+  await press(`s:${id}:confirmed`)
+  assert.equal(calls('answerCallbackQuery').at(-1).body.text, `${id}: Đã xác nhận · ⚠️ chưa gửi được email`)
+  assert.match(lastEdit().text, /⚠️ Chưa gửi được email cho khách/)
+  assert.deepEqual(editKeyboard()[0], ['−30′', '+30′', '✉️ Gửi lại email'])
+  fakes.resend.fail = false
+  await press(`s:${id}:mail`)
+  assert.equal(fakes.emails.length, 1)
+  assert.match(fakes.emails[0].body.subject, /^Dāna xác nhận đặt bàn/) // still the first email the guest gets
+  assert.match(lastEdit().text, /✉️ Đã gửi email cho khách\.$/)
+})
+
+const signup = { action: 'class', kind: 'ferment', date: '2026-11-29', size: 2, name: 'Lan', phone: '0912 345 678', lang: 'en' }
+
+test('a cooking class sign-up goes to the staff group with the server’s price', async t => {
+  setup(t)
+  assert.deepEqual(await post({ ...signup, email: 'lan@example.com', note: 'nut allergy' }), { ok: true })
+  assert.equal(lastText(), [
+    '🧑‍🍳 Đăng ký lớp nấu ăn Ủ by Cơm Nước x Dāna',
+    'Lớp Lên men · 150 USD/khách',
+    'Ngày mong muốn: Chủ Nhật 29/11/2026 · 2 người · 300 USD',
+    'Lan · 0912 345 678',
+    'Email: lan@example.com',
+    'Ghi chú: nut allergy',
+    '🇬🇧 Khách đăng ký bằng tiếng Anh',
+    '',
+    'Gọi hoặc nhắn khách để chốt ngày giờ.',
+  ].join('\n'))
+})
+
+test('class sign-ups check their fields, and say so when the staff group cannot be reached', async t => {
+  setup(t)
+  for (const [bad, error] of [
+    [{ kind: 'toString' }, 'invalid_kind'], [{ date: DAY }, 'invalid_date'], [{ date: '2027-03-01' }, 'invalid_date'],
+    [{ size: 11 }, 'invalid_guests'], [{ phone: '123' }, 'invalid_phone'], [{ email: 'lan@' }, 'invalid_email'],
+  ]) assert.equal((await post({ ...signup, ...bad }, '203.0.113.9')).error, error)
+  assert.deepEqual(await post({ ...signup, website: 'x' }), { ok: true }) // bot: nothing sent
+  assert.equal(calls('sendMessage').length, 0)
+  fakes.telegramErrors.sendMessage = 'Forbidden'
+  assert.equal((await post(signup)).error, 'unavailable')
 })
